@@ -19,7 +19,6 @@ source "${ZINIT_HOME}/zinit.zsh"
 zinit light zsh-users/zsh-syntax-highlighting
 zinit light zsh-users/zsh-completions
 zinit light zsh-users/zsh-autosuggestions
-zinit light Aloxaf/fzf-tab
 
 # starship theme
 # Load starship theme
@@ -37,6 +36,8 @@ zinit snippet OMZP::git
 
 # Load completions
 autoload -Uz compinit && compinit
+
+zinit light Aloxaf/fzf-tab
 
 zinit cdreplay -q
 
@@ -118,4 +119,14 @@ fi
 # wsl2-ssh-agent
 if ( [[ $(uname -r) == *"microsoft"* ]] || grep -qi "microsoft" /proc/version 2>/dev/null ) && [[ -f /usr/sbin/wsl2-ssh-agent ]]; then
     eval "$(/usr/sbin/wsl2-ssh-agent)"
+fi
+
+if command -v yazi >/dev/null 2>&1; then
+    function y() {
+        local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+        yazi "$@" --cwd-file="$tmp"
+        IFS= read -r -d '' cwd < "$tmp"
+        [ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && builtin cd -- "$cwd"
+        rm -f -- "$tmp"
+    }
 fi
