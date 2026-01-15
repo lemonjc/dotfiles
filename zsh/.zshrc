@@ -19,6 +19,7 @@ source "${ZINIT_HOME}/zinit.zsh"
 zinit light zsh-users/zsh-syntax-highlighting
 zinit light zsh-users/zsh-completions
 zinit light zsh-users/zsh-autosuggestions
+zinit light Aloxaf/fzf-tab
 
 # starship theme
 # Load starship theme
@@ -33,11 +34,11 @@ zinit light starship/starship
 # Add in snippets
 zinit snippet OMZL::git.zsh
 zinit snippet OMZP::git
+zinit snippet OMZP::sudo
+zinit snippet OMZP::command-not-found
 
 # Load completions
 autoload -Uz compinit && compinit
-
-zinit light Aloxaf/fzf-tab
 
 zinit cdreplay -q
 
@@ -69,6 +70,12 @@ zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
 # Aliases
 alias ls='ls --color'
 alias grep='grep --color=always'
+alias fgrep='fgrep --color=always'
+alias egrep='egrep --color=always'
+alias cp='cp -iv'
+alias mv='mv -iv'
+alias rm='rm -iv'
+alias rmdif='rmdir -v'
 
 # Man Page
 if command -v nvim >/dev/null 2>&1; then
