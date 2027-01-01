@@ -620,3 +620,8 @@ match.app_id = "^hyprpolkitagent$"
 default_floating = true
 default_pinned = true
 default_focused = true
+
+# 让 Google Chrome 打开时默认最大化，而不是滚动布局默认的半屏列宽
+[[window_rule]]
+match.app_id = "^google-chrome$"
+default_maximize = true
