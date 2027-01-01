@@ -2,9 +2,25 @@ config_version = 20
 
 # 顶栏组件：左侧 launcher/wallpaper/workspaces/taskbar/active_window；右侧 end 顺序：播放器 media -> 硬件监控（CPU/内存/网络）-> 系统托盘与状态图标 -> 时间 -> 控制中心（猫头鹰）-> 电源；center 清空以把时间移到右侧
 [bar.default]
-start = [ "launcher", "wallpaper", "workspaces", "taskbar", "active_window" ]
 center = []
-end = [ "media", "cpu", "ram", "mahmoudomiesh/network-monitor:indicator", "tray", "notifications", "clipboard", "network", "bluetooth", "volume", "brightness", "battery", "clock", "control-center", "session" ]
+end = [
+    "media",
+    "cpu",
+    "ram",
+    "mahmoudomiesh/network-monitor:indicator",
+    "tray",
+    "notifications",
+    "clipboard",
+    "network",
+    "bluetooth",
+    "volume",
+    "brightness",
+    "battery",
+    "clock",
+    "control-center",
+    "session"
+]
+start = [ "launcher", "wallpaper", "workspaces", "taskbar", "active_window" ]
 
 [lockscreen_widgets]
 enabled = false
@@ -45,55 +61,80 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
         show_unlock_hint = true
         show_weather = true
 
-# 社区插件：网络监控（单胶囊显示 ↓/↑ 速率）
-[plugins]
-enabled = [ "mahmoudomiesh/network-monitor" ]
-
 # 网络插件设置：只显示上传/下载速率，不显示监听端口数量
 [plugin_settings."mahmoudomiesh/network-monitor"]
 show_ports = false
 
+# 社区插件：网络监控（单胶囊显示 ↓/↑ 速率）
+[plugins]
+enabled = [ "mahmoudomiesh/network-monitor" ]
+
 [shell]
 lang = "zh-Hans"
 
+# 主题配色：source = "wallpaper" 表示从当前壁纸提取 Material You 调色板，m3-content 方案，dark 模式；默认 sync_color_scheme=true 同步明暗偏好给应用
 [theme]
 builtin = "Noctalia"
 community_palette = "Oxocarbon"
 mode = "dark"
-source = "builtin"
+source = "wallpaper"
 wallpaper_scheme = "m3-content"
+
+# 本地壁纸目录：wallpaper 组件与壁纸轮换从这里读取图片
+# 自动轮换：每 600 秒（10 分钟）随机切换一张；recursive=false 只扫描顶层目录
+[wallpaper]
+directory = "/home/lemon/Pictures/Wallpapers"
+
+    # 壁纸自动轮换：10 分钟随机切换一次；pause_on_fullscreen=false 表示全屏时也切换
+    [wallpaper.automation]
+    enabled = true
+    interval_seconds = 600
+    order = "random"
+    pause_on_fullscreen = false
+    recursive = false
+
+    # 当前壁纸（Noctalia 自动切换时写入最近一次随机结果）
+    [wallpaper.default]
+    path = "/home/lemon/Pictures/Wallpapers/wallhaven-1qwjvw.png"
+
+    # [wallpaper.last] 与 [wallpaper.monitors.eDP-1] 由 Noctalia 写入，记录最近使用/各显示器的壁纸
+    [wallpaper.last]
+    path = "/home/lemon/Pictures/Wallpapers/wallhaven-1qwjvw.png"
+
+    [wallpaper.monitors.eDP-1]
+    path = "/home/lemon/Pictures/Wallpapers/wallhaven-1qwjvw.png"
 
 # 顶栏活动窗口组件：显示应用图标 + 当前焦点窗口标题（如 Orca / kitty）
 [widget.active_window]
 display = "icon_and_text"
 
+# 顶栏 CPU 使用率组件：迷你仪表 + 百分比数值；显示 CPU 图标（不使用折线图）
+[widget.cpu]
+label_min_width = 40
+label_show_units = true
+show_glyph = true
+show_value = true
+stat = "cpu_usage"
+type = "sysmon"
+visualization = "gauge"
+
 # 顶栏媒体组件：没有正在播放的 MPRIS 媒体时隐藏（不显示“暂无播放内容”），有播放内容时才显示
 [widget.media]
 hide_when_no_media = true
 
-# 顶栏 CPU 使用率组件：迷你仪表 + 百分比数值；显示 CPU 图标（不使用折线图）
-[widget.cpu]
-type = "sysmon"
-stat = "cpu_usage"
-visualization = "gauge"
-show_value = true
-show_glyph = true
-label_show_units = true
-label_min_width = 40
-
-# 顶栏内存使用率组件：迷你仪表 + 百分比数值；显示内存图标（不使用折线图）
-[widget.ram]
-type = "sysmon"
-stat = "ram_pct"
-visualization = "gauge"
-show_value = true
-show_glyph = true
-label_show_units = true
-label_min_width = 40
-
 # 顶栏网络组件：只显示 Wi-Fi 图标，不显示当前连接的 Wi-Fi 名称
 [widget.network]
 show_label = false
+
+# 顶栏内存使用率组件：迷你仪表 + 百分比数值；显示内存图标（不使用折线图）
+[widget.ram]
+label_min_width = 40
+label_show_units = true
+show_glyph = true
+show_value = true
+stat = "ram_pct"
+type = "sysmon"
+visualization = "gauge"
 
 # 顶栏任务栏：只列出当前工作区窗口图标；活动窗口带底部指示点；不显示窗口标题
 [widget.taskbar]
