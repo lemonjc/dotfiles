@@ -1,5 +1,11 @@
 config_version = 20
 
+# 顶栏组件：左侧 launcher/wallpaper/workspaces/taskbar/active_window；右侧 end 顺序：播放器 media -> 硬件监控（CPU/内存/网络）-> 系统托盘与状态图标 -> 时间 -> 控制中心（猫头鹰）-> 电源；center 清空以把时间移到右侧
+[bar.default]
+start = [ "launcher", "wallpaper", "workspaces", "taskbar", "active_window" ]
+center = []
+end = [ "media", "cpu", "ram", "mahmoudomiesh/network-monitor:indicator", "tray", "notifications", "clipboard", "network", "bluetooth", "volume", "brightness", "battery", "clock", "control-center", "session" ]
+
 [lockscreen_widgets]
 enabled = false
 schema_version = 2
@@ -39,6 +45,14 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
         show_unlock_hint = true
         show_weather = true
 
+# 社区插件：网络监控（单胶囊显示 ↓/↑ 速率）
+[plugins]
+enabled = [ "mahmoudomiesh/network-monitor" ]
+
+# 网络插件设置：只显示上传/下载速率，不显示监听端口数量
+[plugin_settings."mahmoudomiesh/network-monitor"]
+show_ports = false
+
 [shell]
 lang = "zh-Hans"
 
@@ -48,3 +62,38 @@ community_palette = "Oxocarbon"
 mode = "dark"
 source = "builtin"
 wallpaper_scheme = "m3-content"
+
+# 顶栏活动窗口组件：显示应用图标 + 当前焦点窗口标题（如 Orca / kitty）
+[widget.active_window]
+display = "icon_and_text"
+
+# 顶栏 CPU 使用率组件：迷你仪表 + 百分比数值；显示 CPU 图标（不使用折线图）
+[widget.cpu]
+type = "sysmon"
+stat = "cpu_usage"
+visualization = "gauge"
+show_value = true
+show_glyph = true
+label_show_units = true
+label_min_width = 40
+
+# 顶栏内存使用率组件：迷你仪表 + 百分比数值；显示内存图标（不使用折线图）
+[widget.ram]
+type = "sysmon"
+stat = "ram_pct"
+visualization = "gauge"
+show_value = true
+show_glyph = true
+label_show_units = true
+label_min_width = 40
+
+# 顶栏网络组件：只显示 Wi-Fi 图标，不显示当前连接的 Wi-Fi 名称
+[widget.network]
+show_label = false
+
+# 顶栏任务栏：只列出当前工作区窗口图标；活动窗口带底部指示点；不显示窗口标题
+[widget.taskbar]
+group_by_workspace = false
+only_active_workspace = true
+show_active_indicator = true
+show_window_title = false
