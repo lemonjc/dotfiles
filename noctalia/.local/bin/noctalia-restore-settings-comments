@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Noctalia 每次改写 settings.toml（例如自动切换壁纸）都会丢掉所有注释。
+# 本脚本由 Noctalia 的 wallpaper_changed hook 调用，在改写后把说明注释补回去。
+# 只插入缺失的注释行，不改动任何配置值；重复执行是幂等的。
+set -euo pipefail
+
+settings="${1:-$HOME/.local/state/noctalia/settings.toml}"
+tmp="$(mktemp "${settings}.comments.XXXXXX")"
+trap 'rm -f "$tmp"' EXIT
+
+awk '
+function emit_comment(c) {
+    if (prev != c) print c
+}
+BEGIN {
+    prev = ""
+    section = ""
+}
+/^[[:space:]]*\[/ {
+    if ($0 ~ /^\[bar\.default\]$/) emit_comment("# 顶栏组件：左侧 launcher/wallpaper/workspaces/taskbar/active_window；右侧 end 顺序：播放器 media -> 硬件监控（CPU/内存/网络）-> 系统托盘与状态图标 -> 时间 -> 控制中心（猫头鹰）-> 电源；center 清空以把时间移到右侧")
+    else if ($0 ~ /^[[:space:]]*\[plugin_settings\."mahmoudomiesh\/network-monitor"\]$/) emit_comment("# 网络插件设置：只显示上传/下载速率，不显示监听端口数量")
+    else if ($0 ~ /^\[plugins\]$/) emit_comment("# 社区插件：网络监控（单胶囊显示 ↓/↑ 速率）")
+    else if ($0 ~ /^\[theme\]$/) emit_comment("# 主题配色：source = \"wallpaper\" 表示从当前壁纸提取 Material You 调色板，m3-content 方案，dark 模式；默认 sync_color_scheme=true 同步明暗偏好给应用")
+    else if ($0 ~ /^\[wallpaper\]$/) emit_comment("# 本地壁纸目录：wallpaper 组件与壁纸轮换从这里读取图片")
+    else if ($0 ~ /^[[:space:]]*\[wallpaper\.automation\]$/) emit_comment("# 壁纸自动轮换：10 分钟随机切换一次；pause_on_fullscreen=false 表示全屏时也切换")
+    else if ($0 ~ /^[[:space:]]*\[wallpaper\.default\]$/) emit_comment("# 当前壁纸（Noctalia 自动切换时写入最近一次随机结果）")
+    else if ($0 ~ /^[[:space:]]*\[wallpaper\.last\]$/) emit_comment("# [wallpaper.last] 与 [wallpaper.monitors.eDP-1] 由 Noctalia 写入，记录最近使用/各显示器的壁纸")
+    else if ($0 ~ /^\[hooks\]$/) emit_comment("# Noctalia hooks：壁纸变化后调用脚本，恢复被 Noctalia 重写掉的配置注释")
+    else if ($0 ~ /^\[widget\.active_window\]$/) emit_comment("# 顶栏活动窗口组件：显示应用图标 + 当前焦点窗口标题（如 Orca / kitty）")
+    else if ($0 ~ /^\[widget\.cpu\]$/) emit_comment("# 顶栏 CPU 使用率组件：迷你仪表 + 百分比数值；显示 CPU 图标（不使用折线图）")
+    else if ($0 ~ /^\[widget\.media\]$/) emit_comment("# 顶栏媒体组件：没有正在播放的 MPRIS 媒体时隐藏（不显示“暂无播放内容”），有播放内容时才显示")
+    else if ($0 ~ /^\[widget\.network\]$/) emit_comment("# 顶栏网络组件：只显示 Wi-Fi 图标，不显示当前连接的 Wi-Fi 名称")
+    else if ($0 ~ /^\[widget\.ram\]$/) emit_comment("# 顶栏内存使用率组件：迷你仪表 + 百分比数值；显示内存图标（不使用折线图）")
+    else if ($0 ~ /^\[widget\.taskbar\]$/) emit_comment("# 顶栏任务栏：只列出当前工作区窗口图标；活动窗口带底部指示点；不显示窗口标题")
+    section = $0
+    gsub(/^[[:space:]]+|[[:space:]]+$/, "", section)
+}
+section == "[bar.default]" && /^background_opacity = / {
+    emit_comment("# 顶栏背景半透明（0.0=全透明，1.0=完全不透明；当前值见下方）")
+}
+{
+    print
+    prev = $0
+}
+' "$settings" > "$tmp"
+
+cat "$tmp" > "$settings"

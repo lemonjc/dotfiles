@@ -2,7 +2,7 @@ config_version = 20
 
 # 顶栏组件：左侧 launcher/wallpaper/workspaces/taskbar/active_window；右侧 end 顺序：播放器 media -> 硬件监控（CPU/内存/网络）-> 系统托盘与状态图标 -> 时间 -> 控制中心（猫头鹰）-> 电源；center 清空以把时间移到右侧
 [bar.default]
-# 顶栏背景半透明（0.5：保留透出壁纸/合成器模糊，同时保证文字可读；0.0 为全透明，1.0 为完全不透明）
+# 顶栏背景半透明（0.0=全透明，1.0=完全不透明；当前值见下方）
 background_opacity = 0.5
 center = []
 end = [
@@ -23,6 +23,10 @@ end = [
     "session"
 ]
 start = [ "launcher", "wallpaper", "workspaces", "taskbar", "active_window" ]
+
+# Noctalia hooks：壁纸变化后调用脚本，恢复被 Noctalia 重写掉的配置注释
+[hooks]
+wallpaper_changed = [ "/home/lemon/.local/bin/noctalia-restore-settings-comments" ]
 
 [lockscreen_widgets]
 enabled = false
@@ -83,11 +87,10 @@ source = "wallpaper"
 wallpaper_scheme = "m3-content"
 
 # 本地壁纸目录：wallpaper 组件与壁纸轮换从这里读取图片
-# 自动轮换：每 600 秒（10 分钟）随机切换一张；recursive=false 只扫描顶层目录
 [wallpaper]
 directory = "/home/lemon/Pictures/Wallpapers"
 
-    # 壁纸自动轮换：10 分钟随机切换一次；pause_on_fullscreen=false 表示全屏时也切换
+# 壁纸自动轮换：10 分钟随机切换一次；pause_on_fullscreen=false 表示全屏时也切换
     [wallpaper.automation]
     enabled = true
     interval_seconds = 600
@@ -95,16 +98,16 @@ directory = "/home/lemon/Pictures/Wallpapers"
     pause_on_fullscreen = false
     recursive = false
 
-    # 当前壁纸（Noctalia 自动切换时写入最近一次随机结果）
+# 当前壁纸（Noctalia 自动切换时写入最近一次随机结果）
     [wallpaper.default]
-    path = "/home/lemon/Pictures/Wallpapers/wallhaven-k8rq71.jpg"
+    path = "/home/lemon/Pictures/Wallpapers/wallhaven-21jq6m.png"
 
-    # [wallpaper.last] 与 [wallpaper.monitors.eDP-1] 由 Noctalia 写入，记录最近使用/各显示器的壁纸
+# [wallpaper.last] 与 [wallpaper.monitors.eDP-1] 由 Noctalia 写入，记录最近使用/各显示器的壁纸
     [wallpaper.last]
-    path = "/home/lemon/Pictures/Wallpapers/wallhaven-k8rq71.jpg"
+    path = "/home/lemon/Pictures/Wallpapers/wallhaven-21jq6m.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/lemon/Pictures/Wallpapers/wallhaven-k8rq71.jpg"
+    path = "/home/lemon/Pictures/Wallpapers/wallhaven-21jq6m.png"
 
 # 顶栏活动窗口组件：显示应用图标 + 当前焦点窗口标题（如 Orca / kitty）
 [widget.active_window]
