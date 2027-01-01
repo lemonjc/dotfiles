@@ -222,6 +222,8 @@ right = "workspaces"
 "Mod" = "spawn noctalia msg panel-toggle launcher"
 # 用 Alt+Space 打开/关闭 Vicinae 启动器（替代 Ctrl 双击；避免与 Mod 和 Mod+Space 冲突）
 "Alt+Space" = { action = "spawn vicinae toggle", repeat = false }
+# Mod+Shift+W：手动切换到下一张壁纸（~/Pictures/Wallpapers）
+"Mod+Shift+W" = { action = "spawn noctalia msg wallpaper-next", repeat = false }
 # F1：Noctalia 框选并冻结画面，通过 stdin 管道交给 Satty 标注（用窗口规则以独立浮动窗口打开）；保存/复制由 Satty 负责，完成后自动退出
 "F1" = { action = "spawn noctalia msg screenshot-region --freeze-screen --no-annotate --pipe-to-command --pipe-command 'satty -f - --early-exit all' --no-save-to-file --no-copy-to-clipboard", repeat = false }
 "Mod+Q" = { action = "window-close", repeat = false }
