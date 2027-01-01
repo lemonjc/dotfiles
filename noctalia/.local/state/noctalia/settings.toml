@@ -2,6 +2,8 @@ config_version = 20
 
 # 顶栏组件：左侧 launcher/wallpaper/workspaces/taskbar/active_window；右侧 end 顺序：播放器 media -> 硬件监控（CPU/内存/网络）-> 系统托盘与状态图标 -> 时间 -> 控制中心（猫头鹰）-> 电源；center 清空以把时间移到右侧
 [bar.default]
+# 顶栏背景半透明（0.5：保留透出壁纸/合成器模糊，同时保证文字可读；0.0 为全透明，1.0 为完全不透明）
+background_opacity = 0.5
 center = []
 end = [
     "media",
@@ -95,14 +97,14 @@ directory = "/home/lemon/Pictures/Wallpapers"
 
     # 当前壁纸（Noctalia 自动切换时写入最近一次随机结果）
     [wallpaper.default]
-    path = "/home/lemon/Pictures/Wallpapers/wallhaven-1qwjvw.png"
+    path = "/home/lemon/Pictures/Wallpapers/wallhaven-k8rq71.jpg"
 
     # [wallpaper.last] 与 [wallpaper.monitors.eDP-1] 由 Noctalia 写入，记录最近使用/各显示器的壁纸
     [wallpaper.last]
-    path = "/home/lemon/Pictures/Wallpapers/wallhaven-1qwjvw.png"
+    path = "/home/lemon/Pictures/Wallpapers/wallhaven-k8rq71.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/lemon/Pictures/Wallpapers/wallhaven-1qwjvw.png"
+    path = "/home/lemon/Pictures/Wallpapers/wallhaven-k8rq71.jpg"
 
 # 顶栏活动窗口组件：显示应用图标 + 当前焦点窗口标题（如 Orca / kitty）
 [widget.active_window]
