@@ -67,6 +67,10 @@ wallpaper_scheme = "m3-content"
 [widget.active_window]
 display = "icon_and_text"
 
+# 顶栏媒体组件：没有正在播放的 MPRIS 媒体时隐藏（不显示“暂无播放内容”），有播放内容时才显示
+[widget.media]
+hide_when_no_media = true
+
 # 顶栏 CPU 使用率组件：迷你仪表 + 百分比数值；显示 CPU 图标（不使用折线图）
 [widget.cpu]
 type = "sysmon"
