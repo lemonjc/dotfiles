@@ -220,6 +220,8 @@ right = "workspaces"
 # Applications and session
 "Mod+Return" = { action = "spawn kitty", repeat = false }
 "Mod" = "spawn noctalia msg panel-toggle launcher"
+# 用 Alt+Space 打开/关闭 Vicinae 启动器（替代 Ctrl 双击；避免与 Mod 和 Mod+Space 冲突）
+"Alt+Space" = { action = "spawn vicinae toggle", repeat = false }
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Escape" = "session-quit"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
